@@ -1,0 +1,39 @@
+{{ range .Houses }}
+<div
+    class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100"
+>
+    <div class="h-48 bg-gray-200 relative">
+        <!-- Placeholder for house images -->
+        <div
+            class="absolute inset-0 flex items-center justify-center text-gray-400"
+        >
+            🏠 House Image
+        </div>
+        <span
+            class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm"
+        >
+            For Sale
+        </span>
+    </div>
+    <div class="p-6">
+        <h3 class="text-2xl font-bold text-gray-900">${{ .Price }}</h3>
+        <p class="text-sm font-medium text-blue-600 mt-1">
+            {{ .Address }}, {{ .City }}
+        </p>
+
+        <div
+            class="flex items-center justify-between text-gray-500 text-sm mt-6 pt-4 border-t border-gray-100"
+        >
+            <span class="flex items-center gap-1">🛏️ {{ .Beds }} Beds</span>
+            <span class="flex items-center gap-1">🛁 {{ .Baths }} Baths</span>
+            <span class="flex items-center gap-1">📐 {{ .SqFt }} sqft</span>
+        </div>
+    </div>
+</div>
+{{ else }}
+<div class="col-span-full text-center py-12">
+    <p class="text-gray-500 text-lg">
+        No houses match your search query. Try another location!
+    </p>
+</div>
+{{ end }}

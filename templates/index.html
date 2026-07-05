@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Finder</title>
+    <!-- Tailwind CSS for fast, beautiful styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- HTMX Core Script -->
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen">
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-blue-900 tracking-tight">Find Your Next Home</h1>
+            <p class="text-gray-500 mt-2">Search by city, neighborhood, or zip code</p>
+        </div>
+
+        <!-- Search Bar Section -->
+        <div class="max-w-xl mx-auto mb-12 relative">
+            <input
+                type="search"
+                name="search"
+                placeholder="Type 'Chicago', 'Modern', '3 bed'..."
+                class="w-full pl-5 pr-12 py-4 bg-white rounded-full border border-gray-200 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-lg"
+
+                /* HTMX Magic Starts Here */
+                hx-get="/api/houses"
+                hx-trigger="input changed delay:300ms, search"
+                hx-target="#search-results"
+                hx-indicator="#loading-spinner"
+            >
+
+            <!-- Loading Spinner (Shows only when htmx is fetching data) -->
+            <div id="loading-spinner" class="htmx-indicator absolute right-4 top-4 text-blue-500">
+                <svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <!-- Initially, Gin can server-side render default houses inside here, or leave it empty -->
+        <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Your htmx HTML fragments will load dynamically inside this container -->
+            <div class="col-span-full text-center text-gray-400 py-12">
+                Type something above to search for properties...
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple utility style to hide/show the loading spinner natively via htmx classes -->
+    <style>
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: block; }
+        .htmx-request.htmx-indicator { display: block; }
+    </style>
+</body>
+</html>
